@@ -1,0 +1,29 @@
+# risk register
+# likelihood and impact are 1-5
+
+risks:
+  - id: R-001
+    title: Public S3 bucket exposes customer data
+    owner: Head of Engineering
+    likelihood: 3
+    impact: 5
+    response: mitigate
+    controls:
+      - S3 account public access block
+
+  - id: R-002
+    title: Privileged account compromised through phishing
+    owner: IT Operations Manager
+    likelihood: 3
+    impact: 4
+    response: mitigate
+    controls:
+      - MFA on all admin accounts
+
+  - id: R-003
+    title: Cloud audit logging disabled, so incidents can't be investigated
+    owner: Security Manager
+    likelihood: 2
+    impact: 4
+    response: mitigate
+    controls: []
