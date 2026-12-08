@@ -1,3 +1,6 @@
+# risk-as-code
+An IT risk register for a North London Red Ltd (a fictional company), built while studying for ISACA's CRISC. Each risk is a YAML file, checked against a schema, scored by Python and validated automatically on every change.
+
 ## Company profile: North London Reds Ltd
 
 North London Reds Ltd is a UK-based sports fintech with around 1,000 staff and Â£150m annual revenue. Its app lets US sports fans buy tickets, pay in-stadium and hold a digital wallet. The platform runs on AWS.
@@ -28,7 +31,7 @@ North London Reds Ltd is a UK-based sports fintech with around 1,000 staff and Â
   day-to-day access uses an MFA-protected identity.
 
   
- ## Risk Appetite 
+## Risk Appetite 
 North London Reds accepts moderate risk to grow its US user base strongly, but has low appetite for anything that threatens payment availability or the confidentiality of customer data.
 
 | Category | Appetite | Tolerance | Protects |
@@ -38,3 +41,29 @@ North London Reds accepts moderate risk to grow its US user base strongly, but h
 | Compliance | Low | No PCI DSS finding left open for more than 30 days | Objective 3 |
 | Third party | Low | No critical supplier below its contractual SLA for more than one month in a quarter | Objective 5 |
 | Growth / innovation | Moderate | New features may launch with known low-rated risks, if each has an owner and a fix date within 90 days | Objective 1 |
+
+## Roles and responsibilities
+
+| Role | Responsibility |
+|---|---|
+| Board | Sets risk appetite and tolerance; holds ultimate accountability for risk |
+| Risk committee | Oversees the risk register quarterly, challenges risk ratings and approves risk acceptances above tolerance |
+| CISO | Advises on IT and security risk, maintains the risk framework and reports risk posture to the committee and board |
+| Risk owner | Accountable for a specific risk; decides the response (accept, mitigate, transfer or avoid) and funds the controls |
+| Control owner | Responsible for operating and maintaining a specific control day to day, and reporting whether it is working |
+
+
+- [aws-secure-baseline](https://github.com/Ese-Uvie/aws-secure-baseline): contains a preventative controls, e.g. blocking public S3 buckets
+- [cloud-detections](https://github.com/Ese-Uvie/cloud-detections): contains a detective control 
+- [threat-models](https://github.com/Ese-Uvie/threat-models): this is an example of risk identification
+
+## Repository structure
+
+| Path | Purpose |
+|---|---|
+| `risks/` | One YAML file per risk |
+| `schema/` | Rules every risk file must follow |
+| `scripts/` | Python to score risks and generate reports |
+| `tests/` | Tests for the scripts |
+| `.github/workflows/` | CI that validates every pull request |
+| `legacy/` | Original risks, pending migration |
