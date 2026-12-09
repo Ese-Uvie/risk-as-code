@@ -1,5 +1,5 @@
 # risk-as-code
-An IT risk register for a North London Red Ltd (a fictional company), built while studying for ISACA's CRISC. Each risk is a YAML file, checked against a schema, scored by Python and validated automatically on every change.
+An IT risk register for North London Red Ltd (a fictional company), built while studying for ISACA's CRISC. Each risk is a YAML file, checked against a schema, scored by Python and validated automatically on every change.
 
 ## Company profile: North London Reds Ltd
 
@@ -53,6 +53,7 @@ North London Reds accepts moderate risk to grow its US user base strongly, but h
 | Control owner | Responsible for operating and maintaining a specific control day to day, and reporting whether it is working |
 
 
+## Related repos
 - [aws-secure-baseline](https://github.com/Ese-Uvie/aws-secure-baseline): contains a preventative controls, e.g. blocking public S3 buckets
 - [cloud-detections](https://github.com/Ese-Uvie/cloud-detections): contains a detective control 
 - [threat-models](https://github.com/Ese-Uvie/threat-models): this is an example of risk identification
@@ -67,3 +68,13 @@ North London Reds accepts moderate risk to grow its US user base strongly, but h
 | `tests/` | Tests for the scripts |
 | `.github/workflows/` | CI that validates every pull request |
 | `legacy/` | Original risks, pending migration |
+
+## Roadmap
+
+- [x] Session 1: Structure and risk context
+- [ ] Session 2: Risk scenarios
+- [ ] Session 3: Schema
+- [ ] Session 4: Scoring
+- [ ] Session 5: Reports
+- [ ] Session 6: CI
+- [ ] Sessions 7–13: TBC
