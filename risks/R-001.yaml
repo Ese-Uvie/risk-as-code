@@ -1,0 +1,40 @@
+id: R-001
+title: Customer wallet data exposed through a misconfigured S3 bucket
+description: >
+  An external attacker finds an S3 bucket holding customer wallet data that
+  has been misconfigured as public, and downloads it. North London Reds
+  suffers a reportable breach, regulatory penalties under US state privacy
+  laws and PCI DSS, and loss of customer trust.
+
+scenario:
+  actor: External threat actor
+  threat_type: malicious
+  event: Misconfigured public S3 bucket discovered and data downloaded
+  asset: Customer Wallet Database
+  consequence: Reportable breach, regulatory fines, failed PCI DSS assessment, reputational damage
+
+objectives: [4, 3]
+category: Data protection
+risk_owner: Chief Product Officer
+
+inherent:
+  likelihood: 4
+  impact: 5
+
+controls:
+  - name: S3 Block Public Access enabled at account level
+    type: preventive
+    owner: Cloud Platform Lead
+    evidence: https://github.com/Ese-Uvie/aws-secure-baseline
+    
+  - name: AWS Config rule s3-bucket-public-read-prohibited alerts on any public bucket
+    type: detective
+    owner: Security Operations Lead
+    evidence: https://github.com/Ese-Uvie/cloud-detections
+
+residual:
+  likelihood: 2
+  impact: 5
+
+response: mitigate
+review_date: 2027-03-31
