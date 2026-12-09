@@ -24,11 +24,13 @@ inherent:
 controls:
   - name: S3 Block Public Access enabled at account level
     type: preventive
+    status: implemented
     owner: Cloud Platform Lead
     evidence: https://github.com/Ese-Uvie/aws-secure-baseline
-    
+
   - name: AWS Config rule s3-bucket-public-read-prohibited alerts on any public bucket
     type: detective
+    status: planned
     owner: Security Operations Lead
     evidence: https://github.com/Ese-Uvie/cloud-detections
 
