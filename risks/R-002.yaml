@@ -1,0 +1,48 @@
+id: R-002
+title: AWS admin access taken over by phishing a privileged user
+description: An external threat actor conducts a phishing attack on a privileged account user, usually leveraging social engineering techniques and gets past push-based MFA by flooding them with approval requests.
+
+scenario:
+  actor: external threat actor
+  threat_type: malicious
+  event: Admin credentials phished, MFA bypassed by push fatigue, attacker signs in to the AWS console
+  asset: Customer Wallet Database
+  consequence: Reportable breach, regulatory fines, failed PCI DSS assessment, reputational damage, payment outage 
+
+objectives: [2,3,4]
+category: Data protection
+risk_owner: Chief Product Officer
+
+inherent:
+  likelihood: 4
+  impact: 5
+
+controls:
+  - name: Push-based MFA enforced for all AWS admin users
+    type: preventive
+    status: implemented
+    owner: Identity and Access Lead 
+    evidence: planned
+
+  - name: Phishing-resistant MFA (FIDO2 Security Keys) required for AWS admin roles
+    type: preventive
+    status: planned
+    owner: Identity and Access Lead 
+    evidence: planned
+
+  - name: Alert on root user console login
+    type: detective
+    status: implemented
+    owner: Security Operations Lead
+    evidence: https://github.com/Ese-Uvie/cloud-detections/blob/main/rules/aws/root_console_login.yml
+    # PARTIAL COVERAGE
+        # Covers: attacker logging in as the root user.
+        # Misses: attacker logging in with a phished engineer's admin account
+
+        
+residual:
+  likelihood: 3
+  impact: 5
+
+response: mitigate
+review_date: 2027-03-31
