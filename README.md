@@ -18,6 +18,7 @@ North London Reds Ltd is a UK-based sports fintech with around 1,000 staff and Â
 3. Point of Sale Integration: Hardware / Software which facilitates sale at site of sales (stadiums)
 4. Personal Identifiable Information of Customers (PII): personal data of customers 
 5. Login Service: Access to application for customers login details for app
+6. AWS audit log (CloufTrail) used to tack incidents and events on the platform
 
 ### Regulatory Landscape
 1. PCI DSS
