@@ -16,8 +16,9 @@ North London Reds Ltd is a UK-based sports fintech with around 1,000 staff and Â
 1. Customer Wallet Database: Balances and Card Tokens for Users
 2. Card Payment Service: Money Transfer Service (for account to account transfers / purchases of tickets from customers)
 3. Point of Sale Integration: Hardware / Software which facilitates sale at site of sales (stadiums)
-4. Personal Identifiable Information of Customers (PII): personal data of customers 
+4. Personally Identifiable Information of Customers (PII): personal data of customers 
 5. Login Service: Access to application for customers login details for app
+6. AWS audit log (CloudTrail) used to track incidents and events on the platform
 
 ### Regulatory Landscape
 1. PCI DSS

@@ -1,0 +1,50 @@
+id: R-003
+title: cloudtrail logging disabled by an attacker to hide their activity
+description: Follows on from R-002. An attacker with admin access stops or deletes the
+  CloudTrail trail to hide what they do next. North London Reds cannot tell
+  what was accessed, cannot confirm whether a breach is reportable, and fails
+  PCI DSS Requirement 10.
+
+scenario:
+  actor: unauthorised attacker who already has admin access
+  threat_type: malicious
+  event: unauthorised attacker with admin access attempts to delete / tamper with CloudTrail logs
+  asset: AWS audit log (CloudTrail) 
+  consequence: loss of audit trail, failed PCI DSS assessment, regulatory fines, reputational damage
+
+objectives: [3,4]
+category: Compliance
+risk_owner: Chief Financial Officer
+
+inherent:
+  likelihood: 3
+  impact: 4
+
+controls:
+  - name: Multi-region CloudTrail with log file validation and versioned, locked-down log bucket
+    type: preventive
+    status: implemented
+    owner: Cloud Platform Lead
+    evidence: https://github.com/Ese-Uvie/aws-secure-baseline/blob/main/cloudtrail.tf
+    # this control protects against unauthorized deletion or modification of CloudTrail logs by ensuring they are stored in a versioned and locked-down bucket.
+    # Does NOT stop an admin switching logging off.
+  - name: SCP denying cloudtrail:StopLogging and cloudtrail:DeleteTrail
+    type: preventive
+    status: planned
+    owner: Cloud Platform Lead
+    evidence: planned
+
+  - name: Alert on CloudTrail tampering (StopLogging, DeleteTrail, UpdateTrail, PutEventSelectors)
+    type: detective
+    status: ineffective
+    owner: Security Operations Lead
+    evidence: https://github.com/Ese-Uvie/cloud-detections/blob/main/rules/aws/cloudtrail_tampering.yml
+        # Control test failed 2026-12-11: rule file is invalid YAML and cannot load,
+        # so it will never fire. Logic is correctly designed; fix is a syntax repair.
+
+residual:
+  likelihood: 3
+  impact: 3
+
+response: mitigate
+review_date: 2027-03-31
