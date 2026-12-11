@@ -1,5 +1,5 @@
 id: R-003
-title: cloudtrail logging disabled by an attacker to hige their activity
+title: cloudtrail logging disabled by an attacker to hide their activity
 description: Follows on from R-002. An attacker with admin access stops or deletes the
   CloudTrail trail to hide what they do next. North London Reds cannot tell
   what was accessed, cannot confirm whether a breach is reportable, and fails
@@ -9,11 +9,11 @@ scenario:
   actor: unauthorised attacker who already has admin access
   threat_type: malicious
   event: unauthorised attacker with admin access attempts to delete / tamper with CloudTrail logs
-  asset: audit logs in CloudTrail
+  asset: AWS audit log (CloudTrail) 
   consequence: loss of audit trail, failed PCI DSS assessment, regulatory fines, reputational damage
 
 objectives: [3,4]
-category: compliance
+category: Compliance
 risk_owner: Chief Financial Officer
 
 inherent:
