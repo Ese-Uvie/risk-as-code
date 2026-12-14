@@ -1,5 +1,5 @@
 id: R-003
-title: cloudtrail logging disabled by an attacker to hide their activity
+title: CloudTrail logging disabled by an attacker to hide their activity
 description: Follows on from R-002. An attacker with admin access stops or deletes the
   CloudTrail trail to hide what they do next. North London Reds cannot tell
   what was accessed, cannot confirm whether a breach is reportable, and fails
@@ -28,6 +28,7 @@ controls:
     evidence: https://github.com/Ese-Uvie/aws-secure-baseline/blob/main/cloudtrail.tf
     # this control protects against unauthorized deletion or modification of CloudTrail logs by ensuring they are stored in a versioned and locked-down bucket.
     # Does NOT stop an admin switching logging off.
+
   - name: SCP denying cloudtrail:StopLogging and cloudtrail:DeleteTrail
     type: preventive
     status: planned
@@ -36,15 +37,16 @@ controls:
 
   - name: Alert on CloudTrail tampering (StopLogging, DeleteTrail, UpdateTrail, PutEventSelectors)
     type: detective
-    status: ineffective
+    status: implemented
     owner: Security Operations Lead
     evidence: https://github.com/Ese-Uvie/cloud-detections/blob/main/rules/aws/cloudtrail_tampering.yml
-        # Control test failed 2026-12-11: rule file is invalid YAML and cannot load,
-        # so it will never fire. Logic is correctly designed; fix is a syntax repair.
+        # 2026-12-11 control test FAILED: invalid YAML, rule could not load.
+        # 2026-12-14 fixed (cloud-detections PR #2) and retested: parses, selection correct.
+        # Not yet tested by replaying a live event through a SIEM.
 
 residual:
-  likelihood: 3
-  impact: 3
+  likelihood: 3   # unchanged: nothing yet prevents StopLogging (SCP still planned)
+  impact: 2       # reduced: logs before the attack preserved, and tampering now alerts within minutes
 
 response: mitigate
 review_date: 2027-03-31
