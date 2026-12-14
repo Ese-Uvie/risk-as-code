@@ -13,7 +13,7 @@ scenario:
   consequence: loss of audit trail, failed PCI DSS assessment, regulatory fines, reputational damage
 
 objectives: [3,4]
-category: compliance
+category: Compliance
 risk_owner: Chief Financial Officer
 
 inherent:
