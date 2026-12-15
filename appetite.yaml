@@ -1,0 +1,14 @@
+# Risk appetite for North London Reds, as numbers a script can check.
+# Residual score = likelihood x impact (1-25).
+
+thresholds:
+  Low: 6
+  Moderate: 12
+  High: 16
+
+categories:
+  Availability: Low
+  Data protection: Low
+  Compliance: Low
+  Third party: Low
+  Growth / innovation: Moderate
