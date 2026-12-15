@@ -22,3 +22,6 @@ jobs:
 
       - name: Validate every risk against the schema
         run: python scripts/validate.py
+
+      - name: Score risks against appetite
+        run: python scripts/score.py
